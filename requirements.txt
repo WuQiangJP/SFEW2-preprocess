@@ -1,0 +1,10 @@
+# Prepare stage (no torch required)
+numpy>=1.24
+Pillow>=10.0
+
+# Training stage
+torch>=2.1
+torchvision>=0.16
+
+# Tests
+pytest>=7.4
