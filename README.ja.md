@@ -3,6 +3,9 @@
 [English](README.md) | **日本語**
 
 [![tests](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml/badge.svg)](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
+[![Dataset: non-commercial](https://img.shields.io/badge/dataset-non--commercial%20research-orange.svg)](NOTICE.md)
 
 SFEW 2.0 の生アーカイブを、検証済みの manifest と、学習ループからそのまま使える
 PyTorch の `Dataset` に変換します。画像のコピーは生成しません。manifest は展開済みの
@@ -139,6 +142,7 @@ Python 3.12.16、torch 2.16.0+cpu、torchvision 0.29.2+cpu、Pillow 13.0.0 で�
 
 ## データのライセンスと再配布
 
+データセットに関する詳細な通知は [`NOTICE.md`](NOTICE.md) にまとめています。要約すると、
 SFEW 2.0 は学術・非営利のライセンスで提供されており、著者（Abhinav Dhall、
 Roland Goecke、Simon Lucey、Tom Gedeon）の書面による許可がない限り再配布が禁止されて
 います。そのため本リポジトリは**コードのみ**を公開しています。`data/`、`*.zip`、画像

@@ -3,6 +3,9 @@
 **English** | [日本語](README.ja.md)
 
 [![tests](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml/badge.svg)](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
+[![Dataset: non-commercial](https://img.shields.io/badge/dataset-non--commercial%20research-orange.svg)](NOTICE.md)
 
 Turns the raw SFEW 2.0 archive into a verified manifest plus a PyTorch `Dataset`
 that a training loop can consume directly. No image copies are produced: the
@@ -141,7 +144,8 @@ permissive licence.
 
 ## Data licence and redistribution
 
-SFEW 2.0 is distributed under an academic, non-commercial, not-for-profit licence
+See [`NOTICE.md`](NOTICE.md) for the full dataset notice. In short: SFEW 2.0 is
+distributed under an academic, non-commercial, not-for-profit licence
 that forbids redistribution without written approval from the authors
 (Abhinav Dhall, Roland Goecke, Simon Lucey, Tom Gedeon). This repository therefore
 ships **code only**: `data/` plus `*.zip` and image files are git-ignored, and no
