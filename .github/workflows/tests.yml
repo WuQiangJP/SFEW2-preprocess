@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: prepare stage, python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install prepare dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy>=1.24" "Pillow>=10.0" "pytest>=7.4"
+      - name: Confirm the prepare stage does not need torch
+        run: python -c "import importlib.util, sys; sys.exit(0 if importlib.util.find_spec('torch') is None else 1)"
+      - name: Run the test suite
+        run: python -m pytest -q tests/
+      - name: Check the command line entry point
+        run: python -m sfew2.prepare --help
+
+  torch:
+    name: dataloader stage, torch cpu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install torch cpu and runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1" "torchvision>=0.16"
+          python -m pip install "numpy>=1.24" "Pillow>=10.0" "pytest>=7.4"
+      - name: Report versions under test
+        run: python -c "import torch, torchvision, PIL, sys; print(sys.version); print('torch', torch.__version__); print('torchvision', torchvision.__version__); print('pillow', PIL.__version__)"
+      - name: Run the full suite
+        run: python -m pytest -q tests/

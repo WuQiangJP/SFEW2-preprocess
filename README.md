@@ -2,12 +2,16 @@
 
 **English** | [日本語](README.ja.md)
 
+[![tests](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml/badge.svg)](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml)
+
 Turns the raw SFEW 2.0 archive into a verified manifest plus a PyTorch `Dataset`
 that a training loop can consume directly. No image copies are produced: the
 manifest points at the extracted corpus, and resizing/normalisation happen in the
 transform pipeline.
 
-**Status:** working, verified against the full corpus (1694 images).
+**Status:** working, verified against the full corpus (1694 images). GitHub
+Actions runs the suite on Python 3.10 and 3.12 without torch, and on Python 3.12
+with torch CPU so the DataLoader tests actually execute.
 **Scope:** data acquisition, validation, manifest generation, DataLoader. Model
 training and evaluation are intentionally out of scope.
 

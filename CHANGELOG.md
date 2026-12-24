@@ -15,6 +15,9 @@ All notable changes to this project are documented here. Dates are in UTC+8.
 - `sfew2/transforms.py`: default train and eval transforms (224 px, ImageNet statistics).
 - `examples/smoke_dataloader.py` plus a pytest suite covering manifest schema, label
   mapping, file-name parsing, distribution drift, zip-slip rejection and batch shapes.
+- GitHub Actions workflow running the suite on Python 3.10 and 3.12 without torch,
+  and on Python 3.12 with torch CPU, so the prepare stage staying torch-free and the
+  DataLoader tests are both enforced.
 
 ### Fixed
 

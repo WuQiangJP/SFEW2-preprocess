@@ -2,11 +2,15 @@
 
 [English](README.md) | **日本語**
 
+[![tests](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml/badge.svg)](https://github.com/WuQiangJP/SFEW2-preprocess/actions/workflows/tests.yml)
+
 SFEW 2.0 の生アーカイブを、検証済みの manifest と、学習ループからそのまま使える
 PyTorch の `Dataset` に変換します。画像のコピーは生成しません。manifest は展開済みの
 コーパスを指し、リサイズと正規化は transform 側で行います。
 
-**状態:** 動作確認済み。全コーパス（1694 枚）に対して検証済み。
+**状態:** 動作確認済み。全コーパス（1694 枚）に対して検証済み。GitHub Actions が
+Python 3.10 / 3.12 の torch なし環境と、Python 3.12 + torch CPU の環境でテストを
+実行します。
 **対象範囲:** データ取得、検証、manifest 生成、DataLoader。モデルの学習と評価は
 意図的に対象外です。
 
